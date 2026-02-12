@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stecrie - Venda de Sites e Apps</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #000; /* Preto */
+            color: #FFF; /* Branco */
+            line-height: 1.6;
+        }
+        header {
+            background-color: #808080; /* Cinza */
+            padding: 20px;
+            text-align: center;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            color: #FFF;
+        }
+        nav {
+            margin-top: 10px;
+        }
+        nav a {
+            color: #FFF;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        nav a:hover {
+            color: #808080;
+        }
+        section {
+            padding: 50px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .hero {
+            text-align: center;
+            background-color: #000;
+            color: #FFF;
+        }
+        .hero h2 {
+            font-size: 2em;
+        }
+        .hero .whatsapp-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #25D366;
+            color: #FFF;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+        .portfolio {
+            background-color: #808080;
+            color: #000;
+        }
+        .portfolio h2 {
+            text-align: center;
+        }
+        .portfolio .item {
+            display: inline-block;
+            width: 30%;
+            margin: 10px;
+            padding: 20px;
+            background-color: #FFF;
+            color: #000;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .portfolio .item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+        .testimonials {
+            background-color: #000;
+            color: #FFF;
+            text-align: center;
+        }
+        .testimonials .testimonial {
+            display: inline-block;
+            width: 30%;
+            margin: 10px;
+            padding: 20px;
+            background-color: #808080;
+            border-radius: 8px;
+        }
+        .sales {
+            background-color: #000;
+            color: #FFF;
+            text-align: center;
+        }
+        .sales .item {
+            display: inline-block;
+            width: 30%;
+            margin: 10px;
+            padding: 20px;
+            background-color: #808080;
+            border-radius: 8px;
+        }
+        .sales .item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+        .sales button {
+            padding: 8px 15px;
+            margin: 3px;
+            background-color: #FFF;
+            color: #000;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.8em;
+        }
+        .sales button:hover {
+            background-color: #808080;
+            color: #FFF;
+        }
+        .contact {
+            background-color: #000;
+            color: #FFF;
+            text-align: center;
+        }
+        .contact form {
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        .contact input, .contact select, .contact textarea, .contact button {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 5px;
+        }
+        .contact button {
+            background-color: #808080;
+            color: #FFF;
+            cursor: pointer;
+        }
+        .contact button:hover {
+            background-color: #FFF;
+            color: #000;
+        }
+        footer {
+            background-color: #808080;
+            text-align: center;
+            padding: 10px;
+            color: #000;
+        }
+        footer .whatsapp-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #25D366;
+            color: #FFF;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+        /* Modal para Pix e Boleto */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background-color: #FFF;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            max-width: 300px;
+            width: 90%;
+        }
+        .modal-content img {
+            width: 200px;
+            height: 200px;
+        }
+        .close {
+            color: #000;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        @media (max-width: 768px) {
+            .portfolio .item, .sales .item, .testimonials .testimonial {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Stecrie</h1>
+        <nav>
+            <a href="#hero">Início</a>
+            <a href="#portfolio">Portfólio</a>
+            <a href="#testimonials">Depoimentos</a>
+            <a href="#sales">Vendas</a>
+            <a href="#contact">Contato</a>
+        </nav>
+    </header>
+
+    <section id="hero" class="hero">
+        <h2>Bem-vindo ao Stecrie</h2>
+        <p>Especializados em vender sites e apps personalizados. Transforme suas ideias em realidade com soluções elegantes e funcionais.</p>
+        <p>Não vê o que procura? <strong>Solicite um produto personalizado</strong> preenchendo o formulário abaixo com suas informações e detalhes do que deseja!</p>
+        <p>Entre em contato: <strong>21975772840</strong></p>
+        <a href="https://wa.me/21975772840?text=Olá, gostaria de saber mais sobre seus serviços!" class="whatsapp-btn">Falar no WhatsApp</a>
+    </section>
+
+    <section id="portfolio" class="portfolio">
+        <h2>Nosso Portfólio</h2>
+        <div class="item">
+            <img src="https://picsum.photos/300/200?random=1" alt="Imagem de exemplo de Site E-commerce">
+            <h3>Site E-commerce</h3>
+            <p>Plataforma completa para vendas online, com design responsivo e integração de pagamentos.</p>
+            <p>Preço: R$ 5.000</p>
+        </div>
+        <div class="item">
+            <img src="https://picsum.photos/300/200?random=2" alt="Imagem de exemplo de App Mobile">
+            <h3>App Mobile</h3>
+            <p>Aplicativo nativo para iOS e Android, focado em produtividade e usabilidade.</p>
+            <p>Preço: R$ 10.000</p>
+        </div>
+        <div class="item">
+            <img src="https://picsum.photos/300/200?random=3" alt="Imagem de exemplo de Site Institucional">
+            <h3>Site Institucional</h3>
+            <p>Página profissional para empresas, com SEO otimizado e design elegante.</p>
+            <p>Preço: R$ 3.000</p>
+        </div>
+        <!-- Adicione mais itens conforme seu portfólio real -->
+    </section>
+
+    <section id="testimonials" class="testimonials">
+        <h2>O que Nossos Clientes Dizem</h2>
+        <div class="testimonial">
+            <p>"O site que criaram para minha loja aumentou minhas vendas em 50%! Recomendo!"</p>
+            <p>- João Silva</p>
+        </div>
+        <div class="testimonial">
+            <p>"App incrível, fácil de usar e personalizado exatamente como pedi."</p>
+            <p>- Maria Oliveira</p>
+        </div>
+        <div class="testimonial">
+            <p>"Suporte excelente e entrega no prazo. Vale cada centavo!"</p>
+            <p>- Carlos Santos</p>
+        </div>
+        <!-- Personalize com depoimentos reais -->
+    </section>
+
+    <section id="sales" class="sales">
+        <h2>Comprar Agora</h2>
+        <p>Escolha um produto e pague via Cartão, Nubank, PayPal, Pix, Boleto ou Transferência.</p>
+        <div class="item">
+            <img src="https://picsum.photos/300/200?random=4" alt="Imagem de exemplo de Site E-commerce para venda">
+            <h3>Site E-commerce</h3>
+            <p>R$ 5.000</p>
+            <button onclick="payWithStripe(5000)">Cartão de Crédito</button>
+            <button onclick="payWithPayPal(5000)">PayPal</button>
+            <button onclick="payWithNubank(5000)">Nubank</button>
+            <button onclick="payWithPix(5000)">Pix</button>
+            <button onclick="payWithBoleto(5000)">Boleto</button>
+            <button onclick="payWithTransfer(5000)">Transferência</button>
+        </div>
+        <div class="item">
+            <img src="https://picsum.photos/300/200?random=5" alt="Imagem de exemplo de App Mobile para venda">
+            <h3>App Mobile</h3>
+            <p>R$ 10.000</p>
+            <button onclick="payWithStripe(10000)">Cartão de Crédito</button>
+            <button onclick="payWithPayPal(10000)">PayPal</button>
+            <button onclick="payWithNubank(10000)">Nubank</button>
+            <button onclick="payWithPix(10000)">Pix</button>
+            <button onclick="payWithBoleto(10000)">Boleto</button>
+            <button onclick="payWithTransfer(10000)">Transferência</button>
+        </div>
+        <div class="item">
+            <img src="https://picsum.photos/300/200?random=6" alt="Imagem de exemplo de Site Institucional para venda">
+            <h3>Site Institucional</h3>
+            <p>R$ 3.000</p>
+            <button onclick="payWithStripe(3000)">Cartão de Crédito</button>
+            <button onclick="payWithPayPal(3000)">PayPal</button>
+            <button onclick="payWithNubank(3000)">Nubank</button>
+            <button onclick="payWithPix(3000)">Pix</button>
+            <button onclick="payWithBoleto(3000)">Boleto</button>
+            <button onclick="payWithTransfer(3000)">Transferência</button>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <h2>Entre em Contato ou Solicite um Produto</h2>
+        <p>Preencha suas informações e especifique o tipo de produto desejado. Ou envie uma mensagem geral. Ligue para <strong>21975772840</strong>.</p>
+        <form action="https://formspree.io/f/SEU-FORM-ID-AQUI" method="POST"> <!-- Substitua pelo seu endpoint do Formspree -->
+            <input type="text" name="name" placeholder="Seu Nome" required>
+            <input type="email" name="email" placeholder="Seu Email" required>
+            <select name="product_type" required>
+                <option value="">Selecione o Tipo de Produto</option>
+                <option value="site-ecommerce">Site E-commerce</option>
+                <option value="app-mobile">App Mobile</option>
+                <option value="site-institucional">Site Institucional</option>
+                <option value="outro">Outro (especifique na descrição)</option>
+            </select>
+            <textarea name="custom_description" placeholder="Descrição Personalizada (ex: funcionalidades desejadas, cores, etc.)" rows="3"></textarea>
+            <textarea name="message" placeholder="Mensagem Adicional (opcional)" rows="3"></textarea>
+            <button type="submit">Enviar Solicitação</button>
+        </form>
+    </section>
+
+    <!-- Modal para Pix -->
+    <div id="pixModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('pixModal')">&times;</span>
+            <h3>Pagar com Pix</h3>
+            <p>Escaneie o QR code ou copie a chave abaixo:</p>
+            <div id="qrcode"></div>
+            <p><strong>Chave Pix:</strong> 21975772840</p>
+            <p><strong>Valor:</strong> R$ <span id="pixAmount"></span></p>
+            <button onclick="copyPixKey()">Copiar Chave</button>
+        </div>
+    </div>
+
+    <!-- Modal para Boleto -->
+    <div id="boletoModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('boletoModal')">&times;</span>
+            <h3>Pagar com Boleto</h3>
+            <p>Use o código de barras abaixo para pagamento:</p>
+            <img src="https://via.placeholder.com/200x100?text=Codigo+de+Barras" alt="Código de Barras Boleto"> <!-- Substitua por imagem real gerada por API -->
+            <p><strong>Código:</strong> 12345678901234567890123456789012345678901234</p>
+            <p><strong>Valor:</strong> R$ <span id="boletoAmount"></span></p>
+            <button onclick="copyBoletoCode()">Copiar Código</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2023 Stecrie. Todos os direitos reservados. Contato: 21975772840</p>
+        <a href="https://wa.me/21975772840?text=Olá, gostaria de saber mais sobre seus serviços!" class="whatsapp-btn">Falar no WhatsApp</a>
+    </footer>
+
+    <!-- Scripts para integrações -->
+    <script src="https://js.stripe.com/v3/"></script> <!-- Stripe SDK -->
+    <script src="https://www.paypal.com/sdk/js?client-id=SEU-CLIENT-ID-PAYPAL&currency=BRL"></script> <!-- PayPal SDK (substitua pelo seu client-id) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode/1.5.0/qrcode.min.js"></script> <!-- QR Code library -->
+
+    <script>
+        // Rolagem suave
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Stripe Checkout
+        const stripe = Stripe('pk_test_SEU-PUBLISHABLE-KEY-AQUI'); // Substitua pela sua chave pública do Stripe (use test key para desenvolvimento)
+        function payWithStripe(amount) {
+            fetch('/create-checkout-session', { // Substitua por seu endpoint backend para criar sessão
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ amount: amount * 100 }) // Amount em centavos
+            })
+            .then(response => response.json())
+            .then(session => {
+                return stripe.redirectToCheckout({ sessionId: session.id });
+            })
+            .catch(error => console.error('Erro no Stripe:', error));
+        }
+
+        // PayPal
+        function payWithPayPal(amount) {
+            window.location.href = `https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=SEU-EMAIL-PAYPAL&amount=${amount}&currency_code=BRL&item_name=Produto Stecrie
